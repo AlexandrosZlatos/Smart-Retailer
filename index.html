@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Retailer Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="toast-notification" class="hidden-toast"></div>
+
+    <h1>📦 Smart Retailer Dashboard</h1>
+    
+    <div class="actions">
+        <button id="toggle-product-btn">Add New Product</button>
+        <button id="toggle-report-btn">Create New Report</button>
+        <button id="toggle-employee-btn">Add New Employee</button>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-card products-card">
+            <h3>Total Products</h3>
+            <p id="stat-products">0</p>
+        </div>
+        <div class="stat-card low-stock-card">
+            <h3>Low Stock Alert</h3>
+            <p id="stat-low-stock">0</p>
+        </div>
+        <div class="stat-card employees-card">
+            <h3>Active Team</h3>
+            <p id="stat-employees">0</p>
+        </div>
+        <div class="stat-card reports-card">
+            <h3>Total Reports</h3>
+            <p id="stat-reports">0</p>
+        </div>
+    </div>
+
+    <div id="product-form-container" class="hidden modal">
+        <h2 id="product-modal-title">New Product Details</h2>
+        <form id="product-form">
+            <input type="hidden" id="product-edit-id">
+            <input type="text" id="name" placeholder="Product Name" required>
+            <input type="text" id="sku" placeholder="SKU" required>
+            <input type="number" id="stock" placeholder="Stock Quantity" required>
+            <input type="number" step="0.01" id="price" placeholder="Price" required>
+            <input type="number" id="min-stock" placeholder="Min Required Stock" required>
+            <button type="submit" id="product-submit-btn">Save Product</button>
+        </form>
+    </div>
+
+    <div id="report-form-container" class="hidden modal">
+        <h2>New Report Details</h2>
+        <form id="report-form">
+            <input type="text" id="report-title" placeholder="Report Title" required>
+            <textarea id="report-content" placeholder="Report Content..." required></textarea>
+            
+            <label for="report-employee-id" style="font-size: 14px; font-weight: bold; color: #6c757d; display:block; margin-bottom:5px;">Select Employee:</label>
+            <select id="report-employee-id" required>
+            </select>
+            
+            <button type="submit" style="margin-top: 15px;">Submit Report</button>
+        </form>
+    </div>
+
+    <div id="employee-form-container" class="hidden modal">
+        <h2 id="employee-modal-title">New Employee Details</h2>
+        <form id="employee-form">
+            <input type="hidden" id="employee-edit-id">
+            <input type="text" id="employee-name" placeholder="Full Name" required>
+            <input type="email" id="employee-email" placeholder="Email Address" required>
+            <input type="text" id="role" placeholder="Role (e.g. Cashier, Manager)" required>
+            <button type="submit" id="employee-submit-btn">Save Employee</button>
+        </form>
+    </div>
+
+    <h2>Product List</h2>
+    <div class="filter-container">
+        <input type="text" id="search-input" class="search-bar" placeholder="Search products by name or SKU...">
+        <label>
+            <input type="checkbox" id="low-stock-checkbox"> Show Low Stock Only
+        </label>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="products-table"></tbody>
+    </table>
+
+    <h2>Employee Reports</h2>
+    <div class="filter-container" style="justify-content: space-between;">
+        <input type="text" id="search-reports-input" class="search-bar" placeholder="Search reports by title, content or employee...">
+        <button id="export-reports-btn" class="export-btn">📊 Export to CSV</button>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Content</th>
+                <th>Employee</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="reports-table"></tbody>
+    </table>
+
+    <h2>Our Team</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="employees-table"></tbody>
+    </table>
+
+    <script src="app.js"></script>
+</body>
+</html>
